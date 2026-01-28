@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Quản lý Posts & Comments</title>
+    <style>
+        .del { text-decoration: line-through; color: #888; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .form-group { margin-bottom: 20px; padding: 10px; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <h2>Quản lý Posts</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>TIÊU ĐỀ</th><th>LƯỢT XEM</th><th>THAO TÁC</th></tr>
+        </thead>
+        <tbody id="body_table"></tbody>
+    </table>
+
+    <div class="form-group">
+        <input type="text" id="id_txt" placeholder="ID (Trống để tạo mới)" readonly style="background:#eee"/>
+        <input type="text" id="title_txt" placeholder="Tiêu đề"/>
+        <input type="text" id="view_txt" placeholder="Views"/>
+        <input type="button" value="Lưu Post" onclick="Save()">
+    </div>
+
+    <hr>
+
+    <h2>Quản lý Comments</h2>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>NỘI DUNG</th><th>POST ID</th><th>THAO TÁC</th></tr>
+        </thead>
+        <tbody id="comment_table"></tbody>
+    </table>
+
+    <div class="form-group">
+        <input type="text" id="comment_id" placeholder="ID Comment" readonly style="background:#eee"/>
+        <input type="text" id="comment_postId" placeholder="ID của Post"/>
+        <input type="text" id="comment_text" placeholder="Nội dung comment"/>
+        <input type="button" value="Lưu Comment" onclick="SaveComment()">
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
